@@ -1,0 +1,6 @@
+          env:
+            - name: CONCURSO_NOME
+              valueFrom:
+                configMapKeyRef:
+                  name: inscreva
+                  key: CONCURSO_NOME

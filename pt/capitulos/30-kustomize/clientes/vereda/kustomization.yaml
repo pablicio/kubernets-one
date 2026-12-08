@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: vereda
+resources:
+  - ../../planos/grande
+labels:
+  - pairs:
+      cliente: vereda
+images:
+  - name: inscreva-api
+    newName: ghcr.io/pequi/inscreva-api
+    newTag: 4.13.2
+patches:
+  - target:
+      kind: HTTPRoute
+      name: inscreva
+    patch: |
+      - op: replace
+        path: /spec/hostnames
+        value: ["vereda.inscreva.com.br"]
+configMapGenerator:
+  - name: inscreva
+    envs:
+      - inscreva.env

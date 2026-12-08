@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inscreva
+  namespace: vereda
+data:
+  CONCURSO_NOME: "Concurso Unificado do Estado 2026"
+  RESULTADO_DATA: "2026-06-15T14:00:00-03:00"
+  RESULTADO_LIBERADO: "false"
+  INSCRICOES_POR_CPF: "1"
+  portal.json: |
+    {
+      "cor": "#1d4e89",
+      "logo": "/static/vereda.svg",
+      "aviso": "Inscrições de 3 a 21 de maio."
+    }

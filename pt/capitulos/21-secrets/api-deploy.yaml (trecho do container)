@@ -1,0 +1,5 @@
+          envFrom:
+            - configMapRef:
+                name: inscreva
+            - secretRef:
+                name: banco

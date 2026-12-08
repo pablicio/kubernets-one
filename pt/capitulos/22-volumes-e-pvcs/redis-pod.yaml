@@ -1,0 +1,4 @@
+  volumes:
+    - name: dados
+      persistentVolumeClaim:
+        claimName: redis-dados

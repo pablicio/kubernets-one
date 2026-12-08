@@ -1,0 +1,11 @@
+spec:
+  replicas: {{ .Values.replicas }}
+  template:
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.repo }}:{{ .Values.imagem.tag }}"
+          {{- with .Values.recursos }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}

@@ -1,0 +1,15 @@
+    spec:
+      containers:
+        - name: portal
+          image: nginx:1.29
+          volumeMounts:
+            - name: config
+              mountPath: /etc/inscreva
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: inscreva
+            items:
+              - key: portal.json
+                path: portal.json

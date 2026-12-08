@@ -1,0 +1,21 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: so-imagens-da-pequi
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          c.image.startsWith('ghcr.io/pequi/'))
+      message: "imagem fora do registro da Pequi"
+    - expression: >-
+        object.spec.containers.all(c,
+          !c.image.endsWith(':latest'))
+      message: "etiqueta latest não é permitida"

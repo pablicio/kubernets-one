@@ -1,0 +1,5 @@
+spec:
+  restartPolicy: Never
+  containers:
+    - name: api
+      ...

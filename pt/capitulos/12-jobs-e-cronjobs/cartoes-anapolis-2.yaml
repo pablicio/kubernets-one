@@ -1,0 +1,4 @@
+spec:
+  completionMode: Indexed
+  backoffLimitPerIndex: 2
+  maxFailedIndexes: 3

@@ -1,0 +1,10 @@
+patches:
+  - target:
+      kind: HTTPRoute
+      name: inscreva
+    patch: |
+      - op: replace
+        path: /spec/hostnames
+        value:
+          - inscricoes.trindade.go.leg.br
+          - trindade.inscreva.com.br

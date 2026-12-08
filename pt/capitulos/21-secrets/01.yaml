@@ -1,0 +1,13 @@
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: segredos
+          mountPath: /run/segredos
+          readOnly: true
+  volumes:
+    - name: segredos
+      secret:
+        secretName: meu-token

@@ -1,0 +1,8 @@
+    spec:
+      terminationGracePeriodSeconds: 40
+      containers:
+        - name: api
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10

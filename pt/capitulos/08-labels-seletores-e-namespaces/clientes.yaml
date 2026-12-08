@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vereda
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: anapolis
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pirenopolis

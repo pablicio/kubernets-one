@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-sem-banco
+spec:
+  containers:
+    - name: api
+      image: busybox:1.37
+      command: ["sh", "-c"]
+      args:
+        - echo "inscreva-api 4.12.0";
+          echo "erro: DATABASE_URL não definida";
+          exit 1

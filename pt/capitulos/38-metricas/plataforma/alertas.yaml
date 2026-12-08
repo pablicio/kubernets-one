@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: inscreva
+  namespace: monitor
+  labels:
+    release: monitor
+spec:
+  groups:
+    - name: inscreva
+      rules:
+        - alert: CopiasFaltando
+          expr: >-
+            kube_deployment_spec_replicas
+            - kube_deployment_status_replicas_available > 0
+          for: 5m
+          labels:
+            severidade: plantao
+          annotations:
+            resumo: >-
+              {{ $labels.namespace }}/{{ $labels.deployment }}:
+              {{ $value }} cópias faltando há 5 minutos
+        - alert: LatenciaAlta
+          expr: >-
+            histogram_quantile(0.95, sum by (le, namespace) (
+            rate(http_request_duration_seconds_bucket[5m])))
+            > 1
+          for: 3m
+          labels:
+            severidade: plantao

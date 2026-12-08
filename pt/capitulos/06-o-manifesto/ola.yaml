@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ola
+  labels:
+    app: ola
+spec:
+  containers:
+    - name: ola
+      image: nginx:1.29

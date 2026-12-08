@@ -1,0 +1,8 @@
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: google
+spec:
+  provider:
+    gcpsm:
+      projectID: pequi-prod

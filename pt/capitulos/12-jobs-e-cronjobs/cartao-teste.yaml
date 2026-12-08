@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cartao-teste
+  namespace: anapolis
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pdf
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args: ["echo gerando 1 cartão; sleep 5; echo pronto"]

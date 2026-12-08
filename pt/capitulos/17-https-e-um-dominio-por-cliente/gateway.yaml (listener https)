@@ -1,0 +1,14 @@
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.inscreva.com.br"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: inscreva-curinga
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              inscreva.com.br/cliente: "sim"

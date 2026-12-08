@@ -1,0 +1,16 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: banco
+  namespace: vereda
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: google
+    kind: ClusterSecretStore
+  target:
+    name: banco
+  data:
+    - secretKey: DATABASE_URL
+      remoteRef:
+        key: vereda-database-url

@@ -1,0 +1,9 @@
+      - run: |
+          cd base
+          kustomize edit set image \
+            inscreva-api=ghcr.io/pequi/inscreva-api:$TAG
+          git switch -c promove-$TAG
+          git commit -am "base: api $TAG"
+          git push -u origin promove-$TAG
+          gh pr create --title "Promove $TAG" \
+            --body "Na Pirenópolis desde $DESDE."

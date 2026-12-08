@@ -1,0 +1,12 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: inscreva
+spec:
+  parentRefs:
+    - {name: publico, namespace: gateway, sectionName: https}
+  hostnames: ["cliente.inscreva.com.br"]
+  rules:
+    - matches: [{path: {type: PathPrefix, value: /api}}]
+      backendRefs: [{name: api, port: 80}]
+    - backendRefs: [{name: portal, port: 80}]

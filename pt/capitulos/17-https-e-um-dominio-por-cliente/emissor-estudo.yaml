@@ -1,0 +1,27 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: autoassinado
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: raiz-estudo
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: Pequi Estudo
+  secretName: raiz-estudo
+  issuerRef:
+    name: autoassinado
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: pequi-estudo
+spec:
+  ca:
+    secretName: raiz-estudo

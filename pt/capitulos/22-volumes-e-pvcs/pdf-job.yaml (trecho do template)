@@ -1,0 +1,11 @@
+    spec:
+      containers:
+        - name: pdf
+          image: busybox:1.37
+          volumeMounts:
+            - name: rascunho
+              mountPath: /tmp/cartoes
+      volumes:
+        - name: rascunho
+          emptyDir:
+            sizeLimit: 2Gi

@@ -1,0 +1,9 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: redis-2026-05-29
+  namespace: vereda
+spec:
+  volumeSnapshotClassName: discos-google
+  source:
+    persistentVolumeClaimName: dados-redis-0

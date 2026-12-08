@@ -1,0 +1,8 @@
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: lote
+      tolerations:
+        - key: lote
+          operator: Equal
+          value: "sim"
+          effect: NoSchedule

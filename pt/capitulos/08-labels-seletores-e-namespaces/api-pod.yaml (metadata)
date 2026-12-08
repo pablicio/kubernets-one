@@ -1,0 +1,7 @@
+metadata:
+  name: api
+  labels:
+    app: api
+    cliente: vereda
+    versao: "4.12.0"
+    plano: grande

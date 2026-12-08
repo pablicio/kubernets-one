@@ -1,0 +1,4 @@
+spec:
+  replicas: 4
+  minReadySeconds: 30
+  progressDeadlineSeconds: 300

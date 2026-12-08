@@ -1,0 +1,12 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: so-imagens-da-pequi
+spec:
+  policyName: so-imagens-da-pequi
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        inscreva.com.br/cliente: "sim"

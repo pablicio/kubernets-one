@@ -1,0 +1,5 @@
+- expression: >-
+    object.spec.containers.all(c,
+      has(c.resources.limits) &&
+      'memory' in c.resources.limits)
+  message: "todo container precisa de limite de memória"

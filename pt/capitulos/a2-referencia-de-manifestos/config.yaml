@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inscreva
+data:
+  CHAVE: "valor"
+  arquivo.json: |
+    {"chave": "valor"}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: banco
+type: Opaque
+stringData:
+  DATABASE_URL: "postgres://..."

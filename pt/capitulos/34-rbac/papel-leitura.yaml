@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: leitura-sem-segredos
+  namespace: pirenopolis
+rules:
+  - apiGroups: ["", "apps", "batch"]
+    resources: ["pods", "pods/log", "deployments", "jobs",
+                "services", "configmaps", "events"]
+    verbs: ["get", "list", "watch"]

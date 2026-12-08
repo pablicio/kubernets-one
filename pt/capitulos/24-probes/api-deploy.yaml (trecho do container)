@@ -1,0 +1,19 @@
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9898
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 9898
+            periodSeconds: 5
+            failureThreshold: 2
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 9898
+            periodSeconds: 2
+            failureThreshold: 30

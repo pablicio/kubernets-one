@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: vigia
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: vigia
+  template:
+    metadata:
+      labels:
+        app: vigia
+    spec:
+      containers:
+        - name: vigia
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args: ["while true; do echo $NO; sleep 60; done"]
+          env:
+            - name: NO
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName

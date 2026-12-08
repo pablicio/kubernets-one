@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cartoes
+  namespace: anapolis
+spec:
+  completions: 38
+  parallelism: 8
+  completionMode: Indexed
+  backoffLimit: 6
+  activeDeadlineSeconds: 7200
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pdf
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args:
+            - echo "lote $JOB_COMPLETION_INDEX";
+              sleep 20;
+              echo "1000 cartões gerados"

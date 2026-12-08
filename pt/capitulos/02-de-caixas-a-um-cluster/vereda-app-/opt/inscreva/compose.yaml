@@ -1,0 +1,25 @@
+services:
+  api:
+    image: ghcr.io/pequi/inscreva-api:4.12.0
+    env_file: vereda.env
+    restart: unless-stopped
+  portal:
+    image: ghcr.io/pequi/inscreva-portal:4.12.0
+    environment:
+      API_URL: http://api:8080
+    restart: unless-stopped
+  pdf:
+    image: ghcr.io/pequi/inscreva-pdf:4.12.0
+    env_file: vereda.env
+    restart: unless-stopped
+  redis:
+    image: redis:7.4
+    volumes:
+      - redis-dados:/data
+  caddy:
+    image: caddy:2.10
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+volumes:
+  redis-dados:

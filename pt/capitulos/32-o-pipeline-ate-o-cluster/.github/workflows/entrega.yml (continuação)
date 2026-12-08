@@ -1,0 +1,20 @@
+  piloto:
+    needs: imagem
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pequi/inscreva-config
+          token: ${{ secrets.CONFIG_TOKEN }}
+      - uses: imranismail/setup-kustomize@v2
+      - name: versão nova na Pirenópolis
+        env:
+          TAG: ${{ needs.imagem.outputs.tag }}
+        run: |
+          cd clientes/pirenopolis
+          kustomize edit set image \
+            inscreva-api=ghcr.io/pequi/inscreva-api:$TAG
+          git config user.name "pipeline"
+          git config user.email "pipeline@pequi.com.br"
+          git commit -am "pirenopolis: api $TAG"
+          git push

@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: copia-banco
+  namespace: pirenopolis
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: copia
+          image: postgres:17
+          envFrom:
+            - secretRef:
+                name: copia-origem-destino
+          command: ["sh", "-c"]
+          args:
+            - pg_dump --no-owner -Fc "$ORIGEM" |
+              pg_restore --no-owner -d "$DESTINO"
